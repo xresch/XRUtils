@@ -43,15 +43,15 @@ public enum XRRandomRPGRarity {
      **************************************************************************/
     public static XRRandomRPGRarity getRandom() {
     		return getRandom(
-    	      600f  // COMMON
-    	    , 250f  // UNCOMMON
-    	    , 100f  // RARE
-    	    , 40f   // EPIC
-    	    , 8f    // LEGENDARY
-    	    , 2f    // MYTHIC
-    	    , 0.5f  // ANCIENT
-    	    , 0.1f  // DIVINE
-    	    , 0.01f // CELESTIAL
+    	      6000f  // COMMON
+    	    , 2500f  // UNCOMMON
+    	    , 1000f  // RARE
+    	    , 400f   // EPIC
+    	    , 100f    // LEGENDARY
+    	    , 50f    // MYTHIC
+    	    , 20f  // ANCIENT
+    	    , 10f  // DIVINE
+    	    , 5f // CELESTIAL
     	);
     }
     

@@ -32,6 +32,7 @@ import com.xresch.xrutils.utils.random.XRRandomRPGClass.RGPClassData;
 import com.xresch.xrutils.utils.random.XRRandomRPGName;
 import com.xresch.xrutils.utils.random.XRRandomRPGName.RPGName;
 import com.xresch.xrutils.utils.random.XRRandomRPGRarity;
+import com.xresch.xrutils.utils.random.XRRandomRPGStat;
 
 /**************************************************************************************************************
  * Utility Class copied and adjusted from the CoreFramework project (Class: com.xresch.cfw.utils.CFWRandom).
@@ -1415,6 +1416,7 @@ public class XRRandom {
 		, BATCHJOBS("Data that simulates batch job runs that can be useful to test gantt and boxplot charts.")
 		, RPGNAMES("Random names for RPG characters. Ended up here because the developer needed a way to generate fantasy names.")
 		, RPGCHARACTERS("Random RPG characters. Large table with tons of columns.")
+		, RPGSTATS("Static List of RPG stats. Descriptions of stats listed for RPG characters.")
 		, VARIOUS("Data of various types for testing including boolean as string, nulls, color, fruit, status and graph data(x,y).")
 		; 
 		
@@ -1482,6 +1484,7 @@ public class XRRandom {
 			case BATCHJOBS:		return jsonArrayOfBatchCalls(seriesCount, count, earliest, latest, 7);
 			case RPGNAMES: 		return jsonArrayOfRPGName(count);
 			case RPGCHARACTERS: return jsonArrayOfRPGCharacter(count);
+			case RPGSTATS: 		return jsonArrayOfRPGStats();
 			case VARIOUS:		return jsonArrayOfVariousData(count, 0, earliest, latest);
 			
 			default: 			return  jsonArrayOfMightyPeople(count, 5, earliest, latest);
@@ -2046,6 +2049,16 @@ public class XRRandom {
 	    }
 	    
 	    return array;
+	}
+	
+	/******************************************************************************
+	 * Returns a static JSON array of RPG stats.
+	 *
+	 * @param
+	 ******************************************************************************/
+	public static JsonArray jsonArrayOfRPGStats() {
+
+	    return XRRandomRPGStat.toJson();
 	}
 	
 	    

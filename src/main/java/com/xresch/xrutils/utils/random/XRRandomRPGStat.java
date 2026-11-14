@@ -4,6 +4,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.StringJoiner;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
 /**************************************************************************************************************
  * Used to calculate character stats for random RPG characters.
  * 
@@ -159,6 +162,30 @@ public enum XRRandomRPGStat {
 		return coreStat;
 	}
 
+	/*****************************************************************************
+	 * Returns the list of stats as JSON array. 
+	 *****************************************************************************/
+	public static JsonArray toJson() {
+		JsonArray result = new JsonArray();
+		
+		for(XRRandomRPGStat stat : values() ) {
+			
+			JsonObject object = new JsonObject();
+			
+			object.addProperty("STAT", stat.toString());
+			object.addProperty("NAME", stat.getFullName());
+			object.addProperty("DESCRIPTION", stat.getDescription());
+			object.addProperty("IS_CORE_STAT", stat.isCoreStat());
+			object.addProperty("MINIMUM", stat.getMinimum());
+			object.addProperty("BASE_SCALE", stat.getBaseScale());
+			object.addProperty("GROWTH_SCALE", stat.getGrowthScale());
+			object.addProperty("FORMULA", stat.expression());
+			
+			result.add(object);
+		}
+		
+		return result;
+	}
 	/*****************************************************************************
 	 * 
 	 * @param stats
