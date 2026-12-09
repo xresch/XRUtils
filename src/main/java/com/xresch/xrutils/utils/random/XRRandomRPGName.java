@@ -56,6 +56,7 @@ public final class XRRandomRPGName {
 	    "Paula", "Petra", "Raisa", "Rita", "Rosa", "Sabina", "Sara", "Selma", "Sofia", "Sonja", "Stella", "Svenja", "Talia", "Tanja", "Thea", "Tilda", "Tina", "Ulla", "Vera", "Viktoria", "Viola", "Vita", "Wilma", "Ylva", "Zora", "Adara", "Aeris", "Arielle", "Arwen", "Avel",
 	    "Bryn", "Calista", "Calia", "Carys", "Cerys", "Cora", "Delya", "Elaria", "Elowen", "Elvina", "Elys", "Enya", "Eowyn", "Faela", "Fiora", "Galia", "Gisela", "Halina", "Isara", "Isolde", "Jora", "Kaia", "Kalina", "Kelda", "Liora", "Lore", "Lyanna", "Maera", "Mirel", "Neria",
 	    "Nerissa", "Nerys", "Orla", "Ravena", "Riona", "Rowena", "Sabrina", "Samara", "Seren", "Serena", "Siona", "Soraya", "Sylva", "Tavia", "Thora", "Valeria", "Vanya", "Vesper", "Ysolde", "Zaria", "Zelda", "Zena", "Astra", "Elara", "Evania", "Isla", "Luneth", "Melia", "Nalia", "Sylena"
+	    , "Cedri", "Patri", "No", "Ma", "Ru", "Ve", "Vero", "Vera", "Vic", "Victa", "Myrr"
 	};
 	
 	private static final String[] femaleNameEnding = {
@@ -68,6 +69,7 @@ public final class XRRandomRPGName {
 	    "abeth", "acia", "adia", "adra", "aela", "aena", "aera", "alia", "alyn", "amia", "aneth", "ania", "anya", "ariel", "asha", "avia", "ayne", "elia", "elith", "enya", "eriel", "esia", "eth", "evel", "evia", "eyla", "iara", "ielle", "ilith", "inia",
 	    "iora", "iriel", "iselle", "isla", "ithra", "ivana", "iyah", "laya", "leth", "lielle", "lina", "lisse", "lyne", "lyra", "melle", "mira", "myra", "nara", "nella", "neth", "nielle", "nira", "nyra", "oria", "oriel", "raya", "relle", "ria", "rielle", "rissa",
 	    "selle", "sira", "syl", "telle", "thena", "thiel", "thira", "thys", "toria", "vaela", "vella", "vienne", "vyra", "wynne", "xara", "yelle", "yra", "zielle", "zora", "zyna", "a", "ana", "ara", "ella", "ena", "ia", "ina", "ira", "ora", "ria"
+	    , "cita", "che", "jarda"
 	};
 
 
