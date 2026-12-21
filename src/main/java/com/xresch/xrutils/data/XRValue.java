@@ -16,7 +16,7 @@ import com.xresch.xrutils.base.XR;
 
 /**************************************************************************************************************
  * A Value class that allows to bypass type safety that like to get into the way of programmers.
- * Provides various useful methods that can check
+ * Provides various useful methods that can check if the value meets the criteria to be read as a certain type.
  * 
  * @author Reto Scheiwiller, (c) Copyright 2026
  * @license MIT License

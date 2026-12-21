@@ -13,17 +13,11 @@ import com.xresch.xrutils.base.XR;
 import com.xresch.xrutils.data.XRRecord;
 import com.xresch.xrutils.data.XRValue;
 
-/***************************************************************************
- * This is an example on how to programmatically execute a test on the 
- * local machine using JUnit, without the need to execute the JAR file 
- * with command line arguments.
+/**************************************************************************************************************
+ * @author Reto Scheiwiller, (c) Copyright 2026
+ * @license MIT License
  * 
- * Copyright Owner: Performetriks GmbH, Switzerland
- * License: Eclipse Public License v2.0
- * 
- * @author Reto Scheiwiller
- * 
- ***************************************************************************/
+ **************************************************************************************************************/
 
 public class TestXRRecord {
 

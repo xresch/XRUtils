@@ -370,6 +370,26 @@ public class XRJson {
 
 	}
 	
+	/*************************************************************************************
+	 * Converts a HashMap to a JsonObject like { "key": "value", "key2": "value2"}.
+	 * 
+	 * @param HashMap<String,String>
+	 *************************************************************************************/
+	public static JsonObject fromHashMapToJsonObject(HashMap<String,String> map) {
+
+		JsonObject result = new JsonObject();
+		
+		for(Entry<String, String> entry : map.entrySet()) {
+			Object key = entry.getKey();
+			Object val = entry.getValue();
+			result.addProperty( entry.getKey(), entry.getValue());
+
+		}
+		
+		return result;
+
+	}
+		
 	
 	/*************************************************************************************
 	 * 

@@ -10,7 +10,11 @@ import com.google.gson.JsonObject;
 import com.xresch.xrutils.base.XR;
 import com.xresch.xrutils.utils.XRCSV;
 
-
+/**************************************************************************************************************
+ * @author Reto Scheiwiller, (c) Copyright 2026
+ * @license MIT License
+ * 
+ **************************************************************************************************************/
 public class TestXRCSV {
 	
 	/*****************************************************

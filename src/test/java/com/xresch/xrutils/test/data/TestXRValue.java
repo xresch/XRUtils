@@ -6,18 +6,11 @@ import org.junit.jupiter.api.Test;
 import com.xresch.xrutils.data.XRValue;
 import com.xresch.xrutils.data.XRValue.XRValueType;
 
-/***************************************************************************
- * This is an example on how to programmatically execute a test on the 
- * local machine using JUnit, without the need to execute the JAR file 
- * with command line arguments.
+/**************************************************************************************************************
+ * @author Reto Scheiwiller, (c) Copyright 2026
+ * @license MIT License
  * 
- * Copyright Owner: Performetriks GmbH, Switzerland
- * License: Eclipse Public License v2.0
- * 
- * @author Reto Scheiwiller
- * 
- ***************************************************************************/
-
+ **************************************************************************************************************/
 public class TestXRValue {
 
 		
