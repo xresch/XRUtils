@@ -99,6 +99,13 @@
 		<!-- ============================ SCOPE: TESTING ============================== -->
 		<!-- ========================================================================== -->
 		
+		<dependency>
+		    <groupId>uk.org.webcompere</groupId>
+		    <artifactId>system-stubs-jupiter</artifactId>
+		    <version>2.1.8</version>
+		    <scope>test</scope>
+		</dependency>
+
 		<!-- https://mvnrepository.com/artifact/org.junit.platform/junit-platform-launcher -->
 		<dependency>
 		    <groupId>org.junit.platform</groupId>

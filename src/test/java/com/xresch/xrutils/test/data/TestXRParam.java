@@ -4,6 +4,7 @@ import java.util.LinkedHashMap;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import com.google.gson.JsonObject;
 import com.xresch.xrutils.base.XR;
@@ -11,20 +12,27 @@ import com.xresch.xrutils.data.XRParam;
 import com.xresch.xrutils.data.XRParam.XRParamType;
 import com.xresch.xrutils.data.XRValue;
 
+import uk.org.webcompere.systemstubs.environment.EnvironmentVariables;
+import uk.org.webcompere.systemstubs.jupiter.SystemStub;
+import uk.org.webcompere.systemstubs.jupiter.SystemStubsExtension;
+
 /**************************************************************************************************************
  * @author Reto Scheiwiller, (c) Copyright 2026
  * @license MIT License
  * 
  **************************************************************************************************************/
+@ExtendWith(SystemStubsExtension.class)
 public class TestXRParam {
-
+	
+	@SystemStub
+	private EnvironmentVariables environmentVariables;
 		
 	/*****************************************************************
 	 * 
 	 *****************************************************************/
 	@Test
-	public void test_Param() throws InterruptedException {
-		
+	public void test_Param(){
+
 		//----------------------------------
 		// Check Basic Initialization
 		XRParam param = new XRParam(XRParamType.TEXT, "my_param")
@@ -94,5 +102,39 @@ public class TestXRParam {
 		
 		Assertions.assertEquals(json, jsonNew);
 	}
+	
+	/*****************************************************************
+	 * 
+	 *****************************************************************/
+	@Test
+	public void test_ArgsAndEnvVars(){
+		
+		String paramName = "myArgParam";
+		XRParam param = new XRParam(XRParamType.TEXT, paramName)
+				.description("A parameter for testing command line args.")
+				.defaultValue(XRValue.newString("The Default"))
+			;
+		
+		Assertions.assertEquals("The Default", param.value().toString() );
+		
+		//----------------------------------
+		// Check Env Variable
+		environmentVariables.set(paramName, "MyEnvValue");
+		
+		Assertions.assertEquals("MyEnvValue", param.value().toString(), "Env Var override default value." );
+		
+		//----------------------------------
+		// Check System Properties	
+		System.setProperty(paramName, "MySyspropValue");
+		
+		Assertions.assertEquals("MySyspropValue", param.value().toString(), "CLI Args higher Prio than Env Vars." );
+		
+		//----------------------------------
+		// Check Value Priority
+		param.value("HighestPriority");
+		Assertions.assertEquals("HighestPriority", param.value().toString(), "Direct Value has highest priority." );
+	
+	}
+	
 	
 }

@@ -1,15 +1,29 @@
 package com.xresch.xrutils.data;
 
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Set;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.xresch.xrutils.base.XR;
 
 /**************************************************************************************************************
  * A class that can be used to define parameters for users.
+ * 
+ * This class will read the value in the following priority:
+ * <ul>
+ *   <li><b>Value:&nbsp;</b>Value set with method XRParam.value(value).</li>
+ *   <li><b>CLI Args:&nbsp;</b>Value set through command line with -D{paramName}={paramValue}</li>
+ *   <li><b>Env Variable:&nbsp;</b>Value set through environment variables using {paramName}</li>
+ *   <li><b>Default Value:&nbsp;</b>Value set as default using XRParam.defaultValue(value)</li>
+ *   <li><b>Null Value:&nbsp;</b>Instance of XRValue.newNull()</li>
+ * </ul>
+ * 
+ * You can also pass Json Strings. If you do so throught CLI Args or Env Vars, you can also pass it Base64 encoded
+ * to not run into troubles with blanks and quotes. To do so add a prefix like "base64:{encodedString}".
  * 
  * @author Reto Scheiwiller, (c) Copyright 2026
  * @license MIT License
@@ -28,6 +42,8 @@ public class XRParam {
 	
 	@SuppressWarnings("rawtypes")
 	private LinkedHashMap<String,String> valueLabelOptions = null;
+	
+	public static final String BASE64_PREFIX = "base64:";
 	
 	/******************************************************************************************************
 	 * 
@@ -94,17 +110,62 @@ public class XRParam {
 	}
 
 	/******************************************************************************************************
-	 * If the value if this parameter is not null, return the value.
-	 * If value is null, and defaultValue is not null, return the defaultValue.
-	 * If value and defaultValue are null return null.
+	 * Returns the value of this parameter with the following priorities:
+	 * <ul>
+	 *   <li><b>Value:&nbsp;</b>Value set with method XRParam.value(value).</li>
+	 *   <li><b>CLI Args:&nbsp;</b>Value set through command line with -D{paramName}={paramValue}</li>
+	 *   <li><b>Env Variable:&nbsp;</b>Value set through environment variables using {paramName}</li>
+	 *   <li><b>Default Value:&nbsp;</b>Value set as default using XRParam.defaultValue(value)</li>
+	 *   <li><b>Null Value:&nbsp;</b>Instance of XRValue.newNull()</li>
+	 * </ul>
 	 * 
 	 * @return value or XRValue.newNull(), never Java null
 	 * 
 	 ******************************************************************************************************/
 	public XRValue value() {
 		
-		if		(value != null) {		return value; }
-		else if(defaultValue != null){	return defaultValue; }
+		//===============================================
+		// Return Value if set
+		//===============================================
+		if(value != null) {		
+			return value; 
+		}
+		
+		//===============================================
+		// Retrieve value from Command Line or Env Vars
+		//===============================================
+		String property = System.getProperty(this.name(), null);
+		
+		if(property == null) {
+			property = System.getenv(this.name());
+		}
+
+		if(property != null) {
+			
+			//-------------------------------
+			// Sanitize
+			// Strip double quotes because linux/windows seem to once again have differences
+			property = property
+						.replaceAll("^\"|\"$", "")
+						.replaceAll("^\"|\"$", "")
+						;
+			
+			//-------------------------------
+			// Decode
+			if(property.startsWith(BASE64_PREFIX)) {
+				property = property.replaceFirst(BASE64_PREFIX, "");
+				property = new String( Base64.getDecoder().decode(property) );
+			}
+			
+			return XRValue.newFromString(property);
+		}
+		
+		//===============================================
+		// Return Default or Null
+		//===============================================
+		if(defaultValue != null) {		
+			return defaultValue; 
+		}
 		
 		return XRValue.newNull();
 	}
@@ -116,6 +177,46 @@ public class XRParam {
 	 ******************************************************************************************************/
 	public XRParam value(XRValue value) {
 		this.value = value;
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Set the value for this parameter.
+	 * 
+	 * @return instance for builder chain
+	 ******************************************************************************************************/
+	public XRParam value(String value) {
+		this.value = XRValue.newString(value);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Set the value for this parameter.
+	 * 
+	 * @return instance for builder chain
+	 ******************************************************************************************************/
+	public XRParam value(Boolean value) {
+		this.value = XRValue.newBoolean(value);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Set the value for this parameter.
+	 * 
+	 * @return instance for builder chain
+	 ******************************************************************************************************/
+	public XRParam value(Number value) {
+		this.value = XRValue.newNumber(value);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Set the value for this parameter.
+	 * 
+	 * @return instance for builder chain
+	 ******************************************************************************************************/
+	public XRParam value(JsonElement value) {
+		this.value = XRValue.newFromJsonElement(value);
 		return this;
 	}
 
@@ -135,6 +236,46 @@ public class XRParam {
 	 ******************************************************************************************************/
 	public XRParam defaultValue(XRValue defaultValue) {
 		this.defaultValue = defaultValue;
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Set the default value for this parameter.
+	 * 
+	 * @return instance for builder chain
+	 ******************************************************************************************************/
+	public XRParam defaultValue(String defaultValue) {
+		this.defaultValue = XRValue.newString(defaultValue);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Set the default value for this parameter.
+	 * 
+	 * @return instance for builder chain
+	 ******************************************************************************************************/
+	public XRParam defaultValue(Boolean defaultValue) {
+		this.defaultValue = XRValue.newBoolean(defaultValue);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Set the default value for this parameter.
+	 * 
+	 * @return instance for builder chain
+	 ******************************************************************************************************/
+	public XRParam defaultValue(Number defaultValue) {
+		this.defaultValue = XRValue.newNumber(defaultValue);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Set the default value for this parameter.
+	 * 
+	 * @return instance for builder chain
+	 ******************************************************************************************************/
+	public XRParam defaultValue(JsonElement defaultValue) {
+		this.defaultValue = XRValue.newFromJsonElement(defaultValue);
 		return this;
 	}
 
