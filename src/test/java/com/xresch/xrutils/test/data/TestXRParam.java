@@ -36,6 +36,25 @@ public class TestXRParam {
 	public void test_Param(){
 
 		//----------------------------------
+		// Check Wrong names
+		Assertions.assertThrows(
+				  IllegalArgumentException.class
+				, () -> { new XRParam(XRParamType.TEXT, "my param"); }
+				, "Param name cannot contain whitespace."
+		);
+		
+		Assertions.assertThrows(
+				  IllegalArgumentException.class
+				, () -> { new XRParam(XRParamType.TEXT, "my param!"); }
+				, "Param name cannot contain special chars."
+		);
+		
+		Assertions.assertDoesNotThrow(
+				  () -> { new XRParam(XRParamType.TEXT, "My_Special-Param"); }
+				, "Param name can contain a-z,A-Z, '-' and '_'."
+		);
+		
+		//----------------------------------
 		// Check Basic Initialization
 		XRParam param = new XRParam(XRParamType.TEXT, "my_param")
 							.description("A parameter for testing.")

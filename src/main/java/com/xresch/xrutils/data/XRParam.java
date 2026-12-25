@@ -86,9 +86,9 @@ public class XRParam {
 	 ******************************************************************************************************/
 	public XRParam(XRParamType type, String name) {
 		super();
-		this.type = type;
+		this.type(type);
 		
-		this.name = name;
+		this.name(name);
 		this.label = XR.Text.fieldNameToLabel(name);
 	}
 	
@@ -501,6 +501,14 @@ public class XRParam {
 	 * @return instance for builder chain
 	 ******************************************************************************************************/
 	public XRParam name(String name) {
+		
+		if(name == null) {
+			throw new IllegalArgumentException("XRParam: Param name cannot be null.");
+		}
+		
+		if( ! XR.Text.getRegexPatternCached("[a-zA-Z_-]*").matcher(name).matches() ) {
+			throw new IllegalArgumentException("XRParam: Param name can only contain letters, '-' and '_'.");
+		}
 		this.name = name;
 		return this;
 	}
