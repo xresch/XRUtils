@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.xresch.xrutils.base.XR;
 import com.xresch.xrutils.data.XRParam.XRParamType;
 
 /**************************************************************************************************************
@@ -523,6 +524,34 @@ public class XRParamList {
 		paramsMap.putAll(paramList.paramsMap());
 
 		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Prints the parameters as Key-Value-pairs to the Console.
+	 * Alternatively
+	 ******************************************************************************************************/
+	public void printToConsole() {
+		
+        int maxWidth = 0;
+		for(XRParam param : paramsMap.values()) {
+			maxWidth = Math.max(maxWidth, param.name().length());
+		}
+		
+        System.out.println("============================ Parameters ============================");
+
+		for(XRParam param : paramsMap.values()) {
+			String name = param.name();
+			String paddedName =  name + " ".repeat(maxWidth - name.length()) + ": ";
+			System.out.println(paddedName + param.valueAsString()) ;
+		}
+        System.out.println("====================================================================");
+	}
+	
+	/******************************************************************************************************
+	 * Returns this list as a JsonArray String.
+	 ******************************************************************************************************/
+	public String toString() {
+		return XR.JSON.toJSONPretty( toJson() );
 	}
 	
 	/******************************************************************************************************
