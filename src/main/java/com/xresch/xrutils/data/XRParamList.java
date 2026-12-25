@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.xresch.xrutils.data.XRParam.XRParamType;
 
 /**************************************************************************************************************
  * A simple class to make a collection of XRParams and convert them to JSON etc.
@@ -18,7 +19,7 @@ import com.google.gson.JsonObject;
 
 public class XRParamList {
 	
-	private LinkedHashMap<String, XRParam> paramsMap = null;
+	private LinkedHashMap<String, XRParam> paramsMap = new LinkedHashMap<>();
 
 	/******************************************************************************************************
 	 * Create a Parameter List from a JsonArray.
@@ -66,6 +67,58 @@ public class XRParamList {
 	 ******************************************************************************************************/
 	public XRParam param(String paramName) {
 		return paramsMap.get(paramName);
+	}
+	
+	/******************************************************************************************************
+	 * Sets the value the value of the parameter with the specified name.
+	 * @param paramName
+	 * @param value
+	 * @return XRValue for the specified parameter
+	 ******************************************************************************************************/
+	public XRParamList value(String paramName, String value) {
+		if(! paramsMap.containsKey(paramName) ) { return this; }
+		
+		paramsMap.get(paramName).value(value);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Sets the value the value of the parameter with the specified name.
+	 * @param paramName
+	 * @param value
+	 * @return XRValue for the specified parameter
+	 ******************************************************************************************************/
+	public XRParamList value(String paramName, Number value) {
+		if(! paramsMap.containsKey(paramName) ) { return this; }
+		
+		paramsMap.get(paramName).value(value);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Sets the value the value of the parameter with the specified name.
+	 * @param paramName
+	 * @param value
+	 * @return XRValue for the specified parameter
+	 ******************************************************************************************************/
+	public XRParamList value(String paramName, Boolean value) {
+		if(! paramsMap.containsKey(paramName) ) { return this; }
+		
+		paramsMap.get(paramName).value(value);
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Sets the value the value of the parameter with the specified name.
+	 * @param paramName
+	 * @param value
+	 * @return XRValue for the specified parameter
+	 ******************************************************************************************************/
+	public XRParamList value(String paramName, JsonElement value) {
+		if(! paramsMap.containsKey(paramName) ) { return this; }
+		
+		paramsMap.get(paramName).value(value);
+		return this;
 	}
 	
 	/******************************************************************************************************
@@ -304,6 +357,139 @@ public class XRParamList {
 		
 		paramsMap.put(param.name(), param);
 		
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Add a XRParam to this list. Does nothing if the input is null.
+	 * 
+	 * @param type of the param
+	 * @param name of the param
+	 * @param defaultValue for the param
+	 * @param description of the param
+	 * @return the created parameter
+	 ******************************************************************************************************/
+	public XRParam addParam(XRParamType type, String name, XRValue defaultValue, String description) {
+		
+		XRParam param = new XRParam(type, name)
+								.description(description)
+								.defaultValue(defaultValue)
+								;
+		
+		paramsMap.put(param.name(), param);
+		
+		return param;
+	}
+	
+	/******************************************************************************************************
+	 * Add a XRParam to this list. Does nothing if the input is null.
+	 * 
+	 * @param type of the param
+	 * @param name of the param
+	 * @param defaultValue for the param
+	 * @param description of the param
+	 * @return the created parameter
+	 ******************************************************************************************************/
+	public XRParam addParamText(String name, String defaultValue, String description) {
+		
+		XRParam param = new XRParam(XRParamType.TEXT, name)
+								.description(description)
+								.defaultValue(defaultValue)
+								;
+		
+		paramsMap.put(param.name(), param);
+		
+		return param;
+	}
+	
+	/******************************************************************************************************
+	 * Add a XRParam to this list. Does nothing if the input is null.
+	 * 
+	 * @param type of the param
+	 * @param name of the param
+	 * @param defaultValue for the param
+	 * @param description of the param
+	 * @return the created parameter
+	 ******************************************************************************************************/
+	public XRParam addParamBoolean(String name, Boolean defaultValue, String description) {
+		
+		XRParam param = new XRParam(XRParamType.BOOLEAN, name)
+								.description(description)
+								.defaultValue(defaultValue)
+								;
+		
+		paramsMap.put(param.name(), param);
+		
+		return param;
+	}
+	
+	/******************************************************************************************************
+	 * Add a XRParam to this list. Does nothing if the input is null.
+	 * 
+	 * @param type of the param
+	 * @param name of the param
+	 * @param defaultValue for the param
+	 * @param description of the param
+	 * @return the created parameter
+	 ******************************************************************************************************/
+	public XRParam addParamSelect(String name, String defaultValue, String description) {
+		
+		XRParam param = new XRParam(XRParamType.SELECT, name)
+								.description(description)
+								.defaultValue(defaultValue)
+								;
+		
+		paramsMap.put(param.name(), param);
+		
+		return param;
+	}
+	
+	/******************************************************************************************************
+	 * Add a XRParam to this list. Does nothing if the input is null.
+	 * 
+	 * @param type of the param
+	 * @param name of the param
+	 * @param defaultValue for the param
+	 * @param description of the param
+	 * @return the created parameter
+	 ******************************************************************************************************/
+	public XRParam addParamNumber(String name, Number defaultValue, String description) {
+		
+		XRParam param = new XRParam(XRParamType.NUMBER, name)
+								.description(description)
+								.defaultValue(defaultValue)
+								;
+		
+		paramsMap.put(param.name(), param);
+		
+		return param;
+	}
+	
+	
+	/******************************************************************************************************
+	 * Remove a XRParam from this list using it's name. Does nothing if the input is null.
+	 * 
+	 * @param XRParam
+	 * @return instance for chaining
+	 ******************************************************************************************************/
+	public XRParamList removeParam(XRParam param) {
+		
+		if(param == null) { return null; }
+		
+		paramsMap.remove(param.name());
+		
+		return this;
+	}
+	
+	/******************************************************************************************************
+	 * Remove a XRParam from this list using it's name. Does nothing if the input is null.
+	 * 
+	 * @param XRParam
+	 * @return instance for chaining
+	 ******************************************************************************************************/
+	public XRParamList removeParam(String paramName) {
+		
+		paramsMap.remove(paramName);
 		return this;
 	}
 	

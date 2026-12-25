@@ -6,10 +6,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.xresch.xrutils.base.XR;
 import com.xresch.xrutils.data.XRParam;
 import com.xresch.xrutils.data.XRParam.XRParamType;
+import com.xresch.xrutils.data.XRParamList;
 import com.xresch.xrutils.data.XRValue;
 
 import uk.org.webcompere.systemstubs.environment.EnvironmentVariables;
@@ -134,6 +136,67 @@ public class TestXRParam {
 		param.value("HighestPriority");
 		Assertions.assertEquals("HighestPriority", param.value().toString(), "Direct Value has highest priority." );
 	
+	}
+	
+	/*****************************************************************
+	 * 
+	 *****************************************************************/
+	@Test
+	public void test_ParamList(){
+		
+		//---------------------------------
+		// Check Create and Read params
+		
+		XRParamList paramList = new XRParamList();
+		
+		paramList.addParamText("environment", "TEST", "Define the environment for the test.");
+		paramList.addParamBoolean("useAgents", true, "Toggle distributing tests onto agents.");
+		paramList.addParamNumber("agentCount", 12, "Amount of agents to use.");
+		paramList.addParamSelect("chooseMe", "Tiramisu", "Amount of agents to use.")
+								.addOption("Tiramisu")	
+								.addOption("Panna Cotta")	
+								.addOption("Gelato")	
+								.addOption("Panettone")	
+								;
+		
+		Assertions.assertEquals("TEST", paramList.valueAsString("environment"));
+		Assertions.assertEquals(true, paramList.valueAsBoolean("useAgents"));
+		Assertions.assertEquals(12, paramList.valueAsInt("agentCount"));
+		Assertions.assertEquals("Tiramisu", paramList.valueAsString("chooseMe"));
+		
+		//---------------------------------
+		// Update Params
+		paramList.value("environment", "PROD");
+		paramList.value("useAgents", false);
+		paramList.value("agentCount", 44);
+		paramList.value("chooseMe", "Panna Cotta");
+		
+		Assertions.assertEquals("PROD", paramList.valueAsString("environment"));
+		Assertions.assertEquals(false, paramList.valueAsBoolean("useAgents"));
+		Assertions.assertEquals(44, paramList.valueAsInt("agentCount"));
+		Assertions.assertEquals("Panna Cotta", paramList.valueAsString("chooseMe"));
+		
+		//----------------------------------
+		// Check JSON String
+		JsonArray array = paramList.toJson();
+		String json = XR.JSON.toJSONPretty(array);
+		System.out.println("=========================");
+		System.out.println(json);
+		
+		Assertions.assertEquals(true,json.contains("environment"));
+		Assertions.assertEquals(true,json.contains("useAgents"));
+		Assertions.assertEquals(true,json.contains("agentCount"));
+		Assertions.assertEquals(true,json.contains("chooseMe"));
+		Assertions.assertEquals(true,json.contains("Tiramisu"));
+		
+		//----------------------------------
+		// Check From JSON
+		XRParamList paramFromJson = new XRParamList(array);
+		String jsonNew = XR.JSON.toJSONPretty(paramFromJson.toJson());
+		System.out.println("=========================");
+		System.out.println(jsonNew);
+		
+		Assertions.assertEquals(json, jsonNew);
 	}
 	
 	

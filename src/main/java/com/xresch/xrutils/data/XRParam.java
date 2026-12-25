@@ -701,7 +701,12 @@ public class XRParam {
 		object.addProperty("description", description);
 		object.addProperty("defaultValue", defaultValue.getAsString());
 		object.addProperty("value", value.getAsString());
-		object.add("options", XR.JSON.fromHashMapToJsonObject(valueLabelOptions) );
+		
+		if(valueLabelOptions == null) {
+			object.add("options", new JsonObject());
+		}else {
+			object.add("options", XR.JSON.fromHashMapToJsonObject(valueLabelOptions) );
+		}
 		
 		return object;
 	}
