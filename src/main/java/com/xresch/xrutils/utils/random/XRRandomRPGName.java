@@ -97,6 +97,7 @@ public final class XRRandomRPGName {
 	    "Parker", "Payne", "Pember", "Perry", "Preston", "Quill", "Radley", "Raleigh", "Ransom", "Rivers", "Rowan", "Sable", "Sawyer", "Scarlet", "Selby", "Shaw", "Shelby", "Slater", "Sorrell", "Staff", "Sutton", "Talbot", "Tanner", "Thatch", "Thorpe", "Turner", "Under", "Vane", "Vernon", "Warren",
 	    "Webb", "Wells", "Whitby", "Whit", "Wick", "Willow", "Winters", "Wolfe", "Wright", "Yardley", "York", "Young", "Zephyr", "Ashby", "Ash", "Bramble", "Briar", "Cinder", "Cloud", "Crom", "Dunwich", "Evers", "Fallow", "Fen", "Fenn", "Fox", "Gallow", "Greyson", "Hawthorn", "Hollow",
 	    "Kirk", "Moss", "Rook", "Sallow", "Starling", "Still", "Thorn", "Vale", "Waverly", "Wether", "Wilde", "Wind", "Wolfram", "Wren", "Yew", "Ains", "Alcott", "Aldridge", "Archer", "Ark", "Ashcroft", "Avery", "Balfour", "Banc", "Barclay", "Bard", "Barker", "Briar", "Bromley", "Burke"
+	    , "Love", "Hush", "Cork", "Slate", "Narrow", "Mage", "Craft", "Skill", "Forge"
 	};
 	
 	private static final String[] lastnameEnding = {
@@ -110,6 +111,7 @@ public final class XRRandomRPGName {
 	    "rock", "cliff", "peak", "crest", "cairn", "cave", "deep", "dark", "dusk", "dawn", "star", "moon", "sun", "sky", "heaven", "night", "day", "raven", "crow", "hawk", "eagle", "falcon", "wolf", "fox", "bear", "boar", "hart", "stag", "deer", "hound",
 	    "hound", "cat", "lynx", "lion", "tiger", "drake", "wyrm", "serpent", "scale", "wing", "feather", "talon", "claw", "fang", "tooth", "hide", "pelt", "mane", "tail", "horn", "hoof", "spear", "sword", "shield", "helm", "mail", "blade", "edge", "guard", "ward",
 	    "watch", "keeper", "hunter", "stalker", "rider", "walker", "runner", "singer", "caller", "speaker", "weaver", "binder", "breaker", "slayer", "tamer", "carver", "smith", "forger", "hewer", "cutter", "fletcher", "archer", "bow", "arrow", "bolt", "quill", "scribe", "lore", "sage", "wise"
+	    , "mind", "mage", "craft", "skill", "borne", "breed", "knight", "king"
 	};
 
 
@@ -250,9 +252,9 @@ public final class XRRandomRPGName {
         
     	String begin = XRRandom.fromArray(beginning);
     	String end = XRRandom.fromArray(ending);
-    	String connector = XRRandom.fromArray(nameConnectors);
+    	// String connector = XRRandom.fromArray(nameConnectors);
 
-    	return begin + connector + end;
+    	return begin + end;
     }
 
     /*******************************************************************
@@ -272,9 +274,9 @@ public final class XRRandomRPGName {
     	
     	String begin = XRRandom.fromArray(lastnameBeginning);
     	String end = XRRandom.fromArray(lastnameEnding);
-    	String connector = XRRandom.fromArray(lastnameConnectors);
+    	//String connector = XRRandom.fromArray(lastnameConnectors);
 
-    	return begin + connector + end;
+    	return begin + end;
     }
 
     /*******************************************************************

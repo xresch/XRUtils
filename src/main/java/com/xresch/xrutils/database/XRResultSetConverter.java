@@ -19,7 +19,7 @@ import com.xresch.xrutils.data.XRRecord;
  * Utility class used to convert a result set.
  * 
  * @author Reto Scheiwiller, (c) Copyright 2025
- * @license EPL-License
+ * @license MIT-License
  **************************************************************************************************************/
 public class XRResultSetConverter {
 	

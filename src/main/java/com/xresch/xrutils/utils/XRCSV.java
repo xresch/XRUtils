@@ -20,7 +20,7 @@ import com.xresch.xrutils.base.XR;
  * Collection of static methods to handle CSV input.
  * 
  * @author Reto Scheiwiller, (c) Copyright 2026
- * @license EPL-License
+ * @license MIT-License
  * 
  **************************************************************************************************************/
 public class XRCSV {
